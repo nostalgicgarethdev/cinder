@@ -1,0 +1,14 @@
+// Same two adds, no requires. Each add gets its own guard.
+program loose
+
+account Counter {
+  count: u64
+}
+
+ix bump(user: signer, state: mut Counter)
+  budget 4000
+  ensures state.count == old(state.count) + 2
+{
+  state.count = state.count + 1
+  state.count = state.count + 1
+}

@@ -1,0 +1,7 @@
+// No accounts. The whole program is a discriminator check and a success return.
+program hello
+
+ix ping()
+  budget 64
+{
+}

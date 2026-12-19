@@ -1,0 +1,12 @@
+program lie
+
+account Counter {
+  count: u64
+}
+
+ix increment(state: mut Counter)
+  budget 4000
+  ensures state.count == 0
+{
+  state.count = state.count + 1
+}

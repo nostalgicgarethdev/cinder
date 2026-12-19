@@ -1,0 +1,22 @@
+// `count` cannot pass 1_000_000. The prologue checks that.
+// increment has to leave the same bound true, so the compiler inserts
+// `count <= 999_999` and then emits a plain add.
+program counter
+
+account Counter {
+  count: u64 <= 1000000
+}
+
+ix increment(user: signer, state: mut Counter)
+  budget 4000
+  ensures state.count == old(state.count) + 1
+{
+  state.count = state.count + 1
+}
+
+ix reset(user: signer, state: mut Counter)
+  budget 4000
+  ensures state.count == 0
+{
+  state.count = 0
+}

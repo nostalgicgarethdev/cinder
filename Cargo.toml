@@ -1,0 +1,15 @@
+[package]
+name = "cinder"
+version = "0.1.0"
+edition = "2021"
+description = "A Solana language that checks account, overflow, and compute obligations before it emits sBPF"
+license = "MIT"
+
+[[bin]]
+name = "cinder"
+path = "src/main.rs"
+
+[dependencies]
+
+[dev-dependencies]
+solana-sbpf = { version = "=0.22.0", default-features = false }

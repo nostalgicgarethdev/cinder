@@ -1,0 +1,15 @@
+// One guard covers both adds. u64::MAX - 2 leaves room for +1 twice.
+program twice
+
+account Counter {
+  count: u64
+}
+
+ix bump(user: signer, state: mut Counter)
+  budget 4000
+  requires state.count <= 18446744073709551613
+  ensures state.count == old(state.count) + 2
+{
+  state.count = state.count + 1
+  state.count = state.count + 1
+}

@@ -1,5 +1,7 @@
 # Cinder
 
+CA: [`43pxBj1f3L8VqobQabFNTmticipiUCSZRVrgCpr1pump`](https://solscan.io/token/43pxBj1f3L8VqobQabFNTmticipiUCSZRVrgCpr1pump)
+
 A language for Solana programs. The program, the account checks, the overflow bounds, and the compute budget are one file. The compiler emits an sBPF v3 ELF. No Rust compiler, no LLVM, no separate proof file.
 
 ```
